@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devstudio-8di.pages.dev/sitemap.xml
