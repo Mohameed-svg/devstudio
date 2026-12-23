@@ -845,6 +845,15 @@ textarea {
     margin-top: 15px;
 }
 
+.contact button:disabled,
+.contact button:disabled:hover {
+    background: var(--primary-action);
+    box-shadow: none;
+    cursor: wait;
+    opacity: .75;
+    transform: none;
+}
+
 #form-feedback {
     color: var(--primary-light);
     font-size: 14px;
@@ -856,17 +865,6 @@ textarea {
     font-size: 12px;
     line-height: 1.5;
 }
-
-.whatsapp-link {
-    align-self: flex-start;
-    color: var(--primary-light);
-    font-size: 14px;
-    font-weight: 600;
-    text-underline-offset: 4px;
-}
-
-.whatsapp-link:hover { color: white; }
-.whatsapp-link[hidden] { display: none; }
 
 .site-footer {
     max-width: 1200px;
@@ -1109,8 +1107,6 @@ button:focus-visible {
     .contact button {
         width: 100%;
     }
-
-    .whatsapp-link { align-self: center; }
 
     .site-footer {
         align-items: flex-start;

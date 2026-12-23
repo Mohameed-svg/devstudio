@@ -276,7 +276,7 @@
                 <p>Conte um pouco sobre o que você precisa.</p>
             </div>
 
-            <form id="contact-form">
+            <form id="contact-form" action="https://formspree.io/f/xljnowkp" method="POST">
 
                 <label for="name">Seu nome</label>
                     <input type="text" id="name" name="name" autocomplete="name" placeholder="Digite seu nome" required>
@@ -298,11 +298,10 @@
                     <small class="form-hint" id="message-hint">Por segurança, não envie senhas, dados financeiros ou outras informações sensíveis.</small>
 
                 <button type="submit" class="primary-button">
-                    Preparar mensagem ↗
+                    Enviar solicitação ↗
                 </button>
 
-                <p id="form-feedback" aria-live="polite"></p>
-                <a id="whatsapp-link" class="whatsapp-link" target="_blank" rel="noopener noreferrer" hidden>Continuar para o WhatsApp ↗</a>
+                <p id="form-feedback" role="status" aria-live="polite"></p>
 
             </form>
         </section>

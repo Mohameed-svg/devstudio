@@ -1,64 +1,93 @@
 
 const contactForm = document.querySelector("#contact-form");
-// Preencha futuramente com código do país, DDD e número, somente dígitos.
-const whatsappPhone = "";
-
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector("#nav-links");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
-    navLinks.classList.toggle("is-open", !isOpen);
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Abrir menu");
-        navLinks.classList.remove("is-open");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+        navLinks.classList.toggle("is-open", !isOpen);
     });
-});
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir menu");
+            navLinks.classList.remove("is-open");
+        });
+    });
+}
 
-    const name = document.querySelector("#name").value.trim();
-    const email = document.querySelector("#email").value.trim();
-    const service = document.querySelector("#service").value;
-    const message = document.querySelector("#message").value.trim();
-    const feedback = document.querySelector("#form-feedback");
-    const whatsappLink = document.querySelector("#whatsapp-link");
+if (contactForm) {
+    const fields = {
+        name: contactForm.querySelector("#name"),
+        email: contactForm.querySelector("#email"),
+        service: contactForm.querySelector("#service"),
+        message: contactForm.querySelector("#message")
+    };
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const feedback = contactForm.querySelector("#form-feedback");
+    const requiredElements = [...Object.values(fields), submitButton, feedback];
 
-    whatsappLink.hidden = true;
-    whatsappLink.removeAttribute("href");
+    if (requiredElements.every(Boolean)) {
+        const submitButtonLabel = submitButton.textContent.trim();
+        const submitButtonInitiallyDisabled = submitButton.disabled;
 
-    if (!name || !email || !service || !message) {
-        feedback.textContent = "Preencha todos os campos para preparar sua mensagem.";
-        return;
+        contactForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            if (contactForm.dataset.submitting === "true") return;
+
+            const values = {
+                name: fields.name.value.trim(),
+                email: fields.email.value.trim(),
+                service: fields.service.value.trim(),
+                message: fields.message.value.trim()
+            };
+
+            if (!values.name || !values.email || !values.service || !values.message) {
+                feedback.textContent = "Preencha todos os campos obrigatórios para enviar sua solicitação.";
+                return;
+            }
+
+            Object.entries(values).forEach(([name, value]) => {
+                fields[name].value = value;
+            });
+
+            contactForm.dataset.submitting = "true";
+            contactForm.setAttribute("aria-busy", "true");
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando...";
+            feedback.textContent = "Enviando sua solicitação...";
+
+            try {
+                if (typeof window.fetch !== "function" || typeof window.FormData !== "function") {
+                    throw new Error("Este navegador não oferece suporte ao envio do formulário.");
+                }
+
+                const response = await window.fetch(contactForm.action, {
+                    method: "POST",
+                    body: new window.FormData(contactForm),
+                    headers: { Accept: "application/json" }
+                });
+
+                if (!response.ok) throw new Error("Formspree respondeu com erro.");
+
+                feedback.textContent = "Sua solicitação foi enviada com sucesso pelo formulário.";
+                contactForm.reset();
+            } catch {
+                feedback.textContent = "Não foi possível enviar sua solicitação agora. Tente novamente mais tarde.";
+            } finally {
+                delete contactForm.dataset.submitting;
+                contactForm.removeAttribute("aria-busy");
+                submitButton.disabled = submitButtonInitiallyDisabled;
+                submitButton.textContent = submitButtonLabel;
+            }
+        });
     }
-
-    const phone = whatsappPhone.replace(/\D/g, "");
-
-    if (!phone) {
-        feedback.textContent = "O WhatsApp ainda precisa ser configurado. Adicione o número autorizado no início do arquivo script.js.";
-        return;
-    }
-
-    const text = `Olá! Meu nome é ${name}.
-Meu e-mail: ${email}
-Tipo de serviço: ${service}
-
-Minha ideia:
-${message}`;
-
-    const whatsappURL = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-
-    feedback.textContent = "Mensagem preparada. Abra o WhatsApp pelo link abaixo, revise o conteúdo e toque em Enviar para concluir o contato.";
-    whatsappLink.href = whatsappURL;
-    whatsappLink.hidden = false;
-});
+}
 
 
 const revealElements = document.querySelectorAll(
@@ -69,22 +98,24 @@ revealElements.forEach((element) => {
     element.classList.add("reveal");
 });
 
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
+const prefersReducedMotion = typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            observer.unobserve(entry.target);
-        }
+if (typeof window.IntersectionObserver === "function" && !prefersReducedMotion) {
+    const observer = new window.IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
     });
-}, {
-    threshold: 0.15
-});
 
-revealElements.forEach((element) => {
-    observer.observe(element);
-});
+    revealElements.forEach((element) => {
+        observer.observe(element);
+    });
 } else {
     revealElements.forEach((element) => element.classList.add("active"));
 }
