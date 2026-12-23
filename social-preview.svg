@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">DevStudio — soluções digitais</title>
+  <desc id="description">Prévia visual da DevStudio com identidade escura e azul, destacando sites, inteligência artificial e automações.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d18"/>
+      <stop offset="1" stop-color="#111c30"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#5685ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#5685ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19253b"/>
+      <stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="965" cy="315" r="365" fill="url(#glow)"/>
+  <path d="M0 548h1200" stroke="#263752" stroke-width="2"/>
+  <g transform="translate(82 72)">
+    <rect width="54" height="54" rx="14" fill="#111c30" stroke="#31528e" stroke-width="2"/>
+    <path d="m22 16-11 11 11 11m10-22 11 11-11 11" fill="none" stroke="#91b0ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+    <path d="m31 13-7 29" fill="none" stroke="#5685ff" stroke-linecap="round" stroke-width="3.5"/>
+    <text x="72" y="37" fill="#fff" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="-1">DevStudio<tspan fill="#5685ff">.</tspan></text>
+  </g>
+  <g transform="translate(82 190)">
+    <text x="0" y="0" fill="#91b0ff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">TECNOLOGIA E CRIATIVIDADE</text>
+    <text x="0" y="91" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-2">Ideias bem construídas.</text>
+    <text x="0" y="166" fill="#91b0ff" font-family="Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-2">Experiências digitais.</text>
+    <text x="2" y="224" fill="#aab3c5" font-family="Arial,sans-serif" font-size="22">Sites responsivos, bots com IA e automações para negócios.</text>
+  </g>
+  <g transform="translate(82 492)" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">
+    <rect width="150" height="42" rx="21" fill="#111c30" stroke="#263752"/>
+    <text x="75" y="26" fill="#91b0ff" text-anchor="middle">DESENVOLVIMENTO WEB</text>
+    <rect x="164" width="190" height="42" rx="21" fill="#111c30" stroke="#263752"/>
+    <text x="259" y="26" fill="#91b0ff" text-anchor="middle">INTELIGÊNCIA ARTIFICIAL</text>
+    <rect x="366" width="130" height="42" rx="21" fill="#111c30" stroke="#263752"/>
+    <text x="431" y="26" fill="#91b0ff" text-anchor="middle">AUTOMAÇÕES</text>
+  </g>
+  <g transform="translate(832 156)">
+    <circle cx="165" cy="155" r="169" fill="none" stroke="#31528e" stroke-opacity=".65" stroke-width="2"/>
+    <circle cx="165" cy="155" r="132" fill="none" stroke="#5685ff" stroke-opacity=".18" stroke-width="1"/>
+    <rect x="59" y="52" width="212" height="208" rx="22" fill="url(#card)" stroke="#31528e" stroke-width="2"/>
+    <text x="84" y="93" fill="#91b0ff" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">DEVSTUDIO</text>
+    <path d="M84 117h162" stroke="#263752" stroke-width="2"/>
+    <path d="m91 162 19 19-19 19m48-38-19 19 19 19" fill="none" stroke="#91b0ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <path d="m178 153-14 57" fill="none" stroke="#5685ff" stroke-linecap="round" stroke-width="6"/>
+    <path d="M84 231h162" stroke="#5685ff" stroke-width="3"/>
+    <circle cx="292" cy="68" r="8" fill="#5685ff"/>
+    <circle cx="39" cy="242" r="5" fill="#91b0ff"/>
+  </g>
+</svg>
